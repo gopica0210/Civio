@@ -104,8 +104,6 @@ async def drop_db():
 async def close_db():
     """Close database engine and connections."""
     await engine.dispose()
-        finally:
-            await session.close()
 
 
 async def init_db() -> None:

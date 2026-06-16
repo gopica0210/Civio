@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/.next",
+  "env": {
+    "NEXT_PUBLIC_API_URL": "@civio_api_url",
+    "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY": "@google_maps_key",
+    "NEXT_PUBLIC_DEFAULT_LANGUAGE": "en",
+    "NEXT_PUBLIC_ENVIRONMENT": "production"
+  }
+}

@@ -1,14 +1,24 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: "/CIVIO",
   reactStrictMode: true,
   images: {
     domains: ["localhost", "api.citizenai.in", "tile.openstreetmap.org"],
-    unoptimized: true,   // changed to true — required for static export
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "**",
+      },
+      {
+        protocol: "http",
+        hostname: "**",
+      },
+    ],
   },
   transpilePackages: ["lucide-react"],
+  env: {
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000",
+  },
 };
 
 export default nextConfig;
